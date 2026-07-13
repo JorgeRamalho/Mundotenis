@@ -1,0 +1,22 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependências / build
+node_modules/
+dist/
+.env
+.env.*
+
+# Cópias originais de logos (mantém só a versão do carrossel)
+assets/brands/official/*-original.png
+
+# Cache local
+*.log

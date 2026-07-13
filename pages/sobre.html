@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sobre a Mundo TÃªnis â€” identidade, tipografia e experiÃªncia."
+    />
+    <title>Sobre | Mundo TÃªnis</title>
+    <link rel="icon" href="../assets/logo/logo-mark.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css?v=3" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <a class="brand" href="../index.html" aria-label="Mundo TÃªnis â€” inÃ­cio">
+          <img
+            class="brand__mark"
+            src="../assets/logo/logo-mark.png"
+            alt="Marca Mundo TÃªnis"
+            width="42"
+            height="42"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Mundo TÃªnis</span>
+            <span class="brand__slogan">O mundo aos seus pÃ©s.</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          data-nav-toggle
+        >
+          <span class="sr-only">Abrir menu</span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav" id="menu-principal" data-nav>
+          <a class="nav__link" href="../index.html">InÃ­cio</a>
+          <a class="nav__link" href="catalogo.html">CatÃ¡logo</a>
+          <a class="nav__link" href="sobre.html" aria-current="page">Sobre</a>
+          <a class="nav__link" href="cadastro.html">Cadastro</a>
+          <a class="btn btn--primary" href="cadastro.html">Ganhe um cupom</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-hero__inner">
+          <p class="caption">Identidade da marca</p>
+          <h1>Mundo TÃªnis</h1>
+          <p class="lead">
+            Slogan: <strong style="color: var(--color-lime)">O mundo aos seus pÃ©s.</strong>
+            Loja de tÃªnis nacionais e importados com visual esportivo e
+            experiÃªncia responsiva.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container" style="display: grid; gap: var(--space-8)">
+          <article class="reveal" style="display: grid; gap: var(--space-4); max-width: 48rem">
+            <p class="caption">Logo &amp; logomarca</p>
+            <h2>Marca que anda com vocÃª</h2>
+            <p style="color: var(--color-mist)">
+              A logomarca combina o monograma <strong style="color: #fff">MT</strong>
+              com silhueta de tÃªnis e tipografia forte. Use o Ã­cone isolado em
+              favicon/app e a versÃ£o com nome no cabeÃ§alho.
+            </p>
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1.5rem;
+                align-items: center;
+                margin-top: 0.5rem;
+              "
+            >
+              <img
+                src="../assets/logo/logo-mark.png"
+                alt="SÃ­mbolo Mundo TÃªnis"
+                width="120"
+                height="120"
+                style="border-radius: 12px"
+              />
+              <img
+                src="../assets/logo/logo-horizontal.png"
+                alt="Logo horizontal Mundo TÃªnis"
+                width="280"
+                height="120"
+                style="border-radius: 12px; object-fit: cover"
+              />
+            </div>
+          </article>
+
+          <article class="reveal">
+            <p class="caption">Tipografia</p>
+            <h2 style="margin: 0.75rem 0 1rem">FamÃ­lia de fontes</h2>
+            <div class="highlights">
+              <div class="highlight">
+                <p class="label">Display â€” Syne</p>
+                <h3 style="font-size: 1.75rem">TÃ­tulos heroicos</h3>
+                <p class="highlight__text">
+                  Usada em H1/H2 e no nome da marca. ExtraBold, tracking fechado.
+                </p>
+              </div>
+              <div class="highlight">
+                <p class="label">Corpo â€” Manrope</p>
+                <p style="font-size: 1.05rem; color: #fff; margin: 0.5rem 0">
+                  Textos corridos e parÃ¡grafos.
+                </p>
+                <p class="highlight__text">
+                  LegÃ­vel em mobile, line-height 1.65 para leitura confortÃ¡vel.
+                </p>
+              </div>
+              <div class="highlight">
+                <p class="label">Acento â€” Space Grotesk</p>
+                <p
+                  style="
+                    font-family: var(--font-accent);
+                    font-size: 1.05rem;
+                    color: var(--color-lime);
+                    margin: 0.5rem 0;
+                  "
+                >
+                  BOTÃ•ES Â· LEGENDAS Â· PREÃ‡OS
+                </p>
+                <p class="highlight__text">
+                  Captions em caixa alta e CTAs com peso semibold.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal">
+            <p class="caption">Paleta &amp; degradÃª</p>
+            <h2 style="margin: 0.75rem 0 1.25rem">Cores da experiÃªncia</h2>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 1rem;
+              "
+            >
+              <div>
+                <div
+                  style="
+                    height: 72px;
+                    border-radius: 10px;
+                    background: #0e0f12;
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                  "
+                ></div>
+                <p class="caption" style="margin-top: 0.5rem">Ink #0E0F12</p>
+              </div>
+              <div>
+                <div
+                  style="height: 72px; border-radius: 10px; background: #1a1c22"
+                ></div>
+                <p class="caption" style="margin-top: 0.5rem">Asfalto #1A1C22</p>
+              </div>
+              <div>
+                <div
+                  style="height: 72px; border-radius: 10px; background: #c8f542"
+                ></div>
+                <p class="caption" style="margin-top: 0.5rem; color: #c8f542">
+                  Lima #C8F542
+                </p>
+              </div>
+              <div>
+                <div
+                  style="height: 72px; border-radius: 10px; background: #2ec4b6"
+                ></div>
+                <p class="caption" style="margin-top: 0.5rem; color: #2ec4b6">
+                  Teal #2EC4B6
+                </p>
+              </div>
+              <div>
+                <div
+                  style="
+                    height: 72px;
+                    border-radius: 10px;
+                    background: linear-gradient(135deg, #c8f542, #2ec4b6);
+                  "
+                ></div>
+                <p class="caption" style="margin-top: 0.5rem">DegradÃª CTA</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="cta-band reveal">
+            <div class="cta-band__glow" aria-hidden="true"></div>
+            <div>
+              <h2>Pronto para o prÃ³ximo passo?</h2>
+              <p>Cadastre-se e concorra ao prÃªmio surpresa com cupom exclusivo.</p>
+            </div>
+            <a class="btn btn--dark" href="cadastro.html">Criar cadastro</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border: 0; padding-top: 0">
+          <span>&copy; 2026 Mundo TÃªnis</span>
+          <span>Identidade visual</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/script.js" defer></script>
+  </body>
+</html>

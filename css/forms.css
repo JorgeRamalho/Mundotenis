@@ -1,0 +1,237 @@
+/* =========================================================
+   Mundo Tênis — Formulários
+   Segmento: cadastro de cliente + cupom prêmio surpresa
+   ========================================================= */
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-7);
+  align-items: start;
+  padding: var(--space-8) 0 var(--space-9);
+}
+
+.form-panel,
+.form-aside {
+  background: rgba(26, 28, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.form-panel__title {
+  margin-bottom: var(--space-2);
+}
+
+.form-panel__lead {
+  color: var(--color-mist);
+  margin-bottom: var(--space-6);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.form-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+
+.form-group label .req {
+  color: var(--color-coral);
+  margin-left: 0.15rem;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 15, 18, 0.65);
+  color: var(--color-white);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.form-control::placeholder {
+  color: rgba(154, 163, 178, 0.7);
+}
+
+.form-control:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.form-control:focus {
+  border-color: var(--color-lime);
+  box-shadow: 0 0 0 3px var(--color-lime-glow);
+  outline: none;
+}
+
+.form-control.is-invalid {
+  border-color: var(--color-error);
+}
+
+.form-control.is-valid {
+  border-color: var(--color-success);
+}
+
+textarea.form-control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%9aa3b2' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.field-hint,
+.field-error {
+  font-size: 0.8rem;
+}
+
+.field-hint {
+  color: var(--color-mist);
+}
+
+.field-error {
+  color: #ff9b92;
+  display: none;
+}
+
+.form-group.has-error .field-error {
+  display: block;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  grid-column: 1 / -1;
+}
+
+.checkbox-row input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--color-lime);
+  flex-shrink: 0;
+}
+
+.checkbox-row label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.92rem;
+  font-weight: var(--fw-regular);
+  color: var(--color-cloud);
+  line-height: 1.45;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.form-aside h3 {
+  margin-bottom: var(--space-3);
+}
+
+.form-aside p {
+  color: var(--color-mist);
+  margin-bottom: var(--space-4);
+}
+
+.prize-list {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.prize-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.prize-item__icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.prize-item strong {
+  display: block;
+  color: var(--color-white);
+  font-family: var(--font-accent);
+  font-size: 0.95rem;
+  margin-bottom: 0.15rem;
+}
+
+.prize-item span {
+  color: var(--color-mist);
+  font-size: 0.85rem;
+}
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.form-success.is-visible {
+  display: block;
+}
+
+.form-success__icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+}
+
+.form-success h2 {
+  margin-bottom: var(--space-3);
+}
+
+.form-success p {
+  color: var(--color-mist);
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .form-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group--full,
+  .checkbox-row,
+  .form-actions {
+    grid-column: auto;
+  }
+}

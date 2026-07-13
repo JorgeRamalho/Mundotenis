@@ -1,0 +1,111 @@
+/* =========================================================
+   Mundo Tênis — Design Tokens
+   Segmento: identidade visual (cores, tipografia, espaçamento)
+   ========================================================= */
+
+:root {
+  /* Marca */
+  --brand-name: "Mundo Tênis";
+  --brand-slogan: "O mundo aos seus pés.";
+
+  /* Paleta — asfalto esportivo + lima elétrica */
+  --color-ink: #0e0f12;
+  --color-ink-soft: #1a1c22;
+  --color-asphalt: #242830;
+  --color-steel: #3d4450;
+  --color-mist: #9aa3b2;
+  --color-cloud: #e8ebf0;
+  --color-snow: #f7f8fa;
+  --color-white: #ffffff;
+
+  --color-lime: #c8f542;
+  --color-lime-deep: #a8d12a;
+  --color-lime-glow: rgba(200, 245, 66, 0.22);
+  --color-coral: #ff5a3c;
+  --color-teal: #2ec4b6;
+
+  --color-success: #2ecc71;
+  --color-error: #e74c3c;
+  --color-warning: #f39c12;
+
+  /* Gradientes */
+  --gradient-hero:
+    linear-gradient(
+      135deg,
+      rgba(14, 15, 18, 0.92) 0%,
+      rgba(26, 28, 34, 0.75) 45%,
+      rgba(200, 245, 66, 0.18) 100%
+    ),
+    radial-gradient(ellipse at 80% 20%, rgba(46, 196, 182, 0.25), transparent 50%);
+
+  --gradient-surface:
+    linear-gradient(160deg, #1a1c22 0%, #0e0f12 55%, #1f2430 100%);
+
+  --gradient-lime:
+    linear-gradient(135deg, #c8f542 0%, #2ec4b6 100%);
+
+  --gradient-cta:
+    linear-gradient(90deg, #c8f542 0%, #a8d12a 50%, #2ec4b6 100%);
+
+  --gradient-section:
+    linear-gradient(180deg, #0e0f12 0%, #1a1c22 50%, #0e0f12 100%);
+
+  /* Tipografia */
+  --font-display: "Syne", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-accent: "Space Grotesk", sans-serif;
+
+  --fs-hero: clamp(2.25rem, 5.5vw, 4.25rem);
+  --fs-h1: clamp(2rem, 4vw, 3.25rem);
+  --fs-h2: clamp(1.5rem, 3vw, 2.25rem);
+  --fs-h3: clamp(1.15rem, 2vw, 1.5rem);
+  --fs-lead: clamp(1.05rem, 1.6vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-caption: 0.8125rem;
+  --fs-label: 0.75rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-body: 1.65;
+
+  --ls-tight: -0.03em;
+  --ls-wide: 0.12em;
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --container: min(1120px, calc(100% - 2.5rem));
+  --header-h: 4.25rem;
+
+  /* Raios e sombra */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --shadow-lime: 0 8px 28px rgba(200, 245, 66, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-med: 420ms;
+  --duration-slow: 800ms;
+
+  /* Foco acessível */
+  --focus-ring: 0 0 0 3px var(--color-ink), 0 0 0 5px var(--color-lime);
+}

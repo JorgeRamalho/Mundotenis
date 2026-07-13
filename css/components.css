@@ -1,0 +1,487 @@
+/* =========================================================
+   Mundo Tênis — Layout (segmento)
+   Espelho das regras críticas do styles.css
+   ========================================================= */
+
+.container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  backdrop-filter: blur(16px);
+  background: rgba(14, 15, 18, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.site-header.is-scrolled {
+  background: rgba(14, 15, 18, 0.94);
+  box-shadow: var(--shadow-soft);
+}
+
+.header-inner {
+  width: var(--container);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-white);
+  min-width: 0;
+}
+
+.brand:hover {
+  color: var(--color-white);
+  opacity: 0.9;
+}
+
+.brand__mark {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: 1.05rem;
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+}
+
+.brand__slogan {
+  font-size: 0.65rem;
+  color: var(--color-mist);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.nav__link {
+  font-family: var(--font-accent);
+  font-size: 0.9rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-cloud);
+  position: relative;
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-med) var(--ease-out);
+}
+
+.nav__link:hover,
+.nav__link[aria-current="page"] {
+  color: var(--color-white);
+}
+
+.nav__link:hover::after,
+.nav__link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+}
+
+.nav-toggle__bar::before,
+.nav-toggle__bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+}
+
+.nav-toggle__bar::before {
+  top: -6px;
+}
+
+.nav-toggle__bar::after {
+  top: 6px;
+}
+
+/* Carrossel de marcas — ver brands-carousel.css / styles.css */
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 5.5rem);
+  min-height: calc(100dvh - 5.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 4rem 0;
+  background-color: #0e0f12;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(14, 15, 18, 0.92) 0%,
+      rgba(26, 28, 34, 0.72) 45%,
+      rgba(200, 245, 66, 0.16) 100%
+    ),
+    url("../assets/images/hero-tenis.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero__media,
+.hero__overlay,
+.hero__scroll {
+  display: none;
+}
+
+.hero__content {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__brand {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  color: #c8f542;
+  margin-bottom: 0.75rem;
+}
+
+.hero__title {
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  line-height: 1.1;
+  max-width: 16ch;
+  margin-bottom: 1rem;
+}
+
+.hero__text {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: #e8ebf0;
+  max-width: 36ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.section {
+  padding: var(--space-9) 0;
+  position: relative;
+}
+
+.section--alt {
+  background: var(--gradient-section);
+}
+
+.section__head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  max-width: 40rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.product {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.product__media {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-asphalt);
+  position: relative;
+}
+
+.product__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product__tag {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  font-size: var(--fs-caption);
+  font-family: var(--font-accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--color-ink);
+  color: var(--color-lime);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+.product__title {
+  font-size: 1.15rem;
+}
+
+.product__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.product__price {
+  font-family: var(--font-accent);
+  font-weight: var(--fw-bold);
+  color: var(--color-white);
+  font-size: 1.1rem;
+}
+
+.product__origin {
+  font-size: var(--fs-caption);
+  color: var(--color-mist);
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-7) 0;
+}
+
+.highlight {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.highlight__icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.highlight__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-white);
+}
+
+.highlight__text {
+  color: var(--color-mist);
+  font-size: 0.95rem;
+  max-width: 28ch;
+}
+
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background: var(--gradient-lime);
+  color: var(--color-ink);
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  grid-template-columns: 1.4fr auto;
+}
+
+.cta-band h2 {
+  color: var(--color-ink);
+  max-width: 16ch;
+}
+
+.cta-band p {
+  color: rgba(14, 15, 18, 0.78);
+  max-width: 42ch;
+  margin-top: var(--space-3);
+}
+
+.cta-band__glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -60px;
+  top: -80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-7) 0 var(--space-6);
+  background: var(--color-ink);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-7);
+}
+
+.footer-brand__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: 1.35rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+
+.footer-brand__slogan {
+  color: var(--color-mist);
+  margin-bottom: var(--space-4);
+}
+
+.footer-col h3 {
+  font-size: 0.95rem;
+  margin-bottom: var(--space-4);
+  color: var(--color-lime);
+  font-family: var(--font-accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
+}
+
+.footer-col a {
+  display: block;
+  color: var(--color-mist);
+  padding: 0.25rem 0;
+}
+
+.footer-col a:hover {
+  color: var(--color-white);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: var(--fs-caption);
+  color: var(--color-mist);
+}
+
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (max-width: 900px) {
+  .product-grid,
+  .highlights,
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cta-band {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-4);
+    background: rgba(14, 15, 18, 0.98);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--duration-med) var(--ease-out),
+      opacity var(--duration-med) var(--ease-out);
+  }
+
+  .nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav__link {
+    padding: var(--space-4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-grid,
+  .highlights,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand__slogan {
+    display: none;
+  }
+}

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mundo Tênis — loja de tênis nacionais e importados. O mundo aos seus pés."
+    />
+    <title>Mundo Tênis | O mundo aos seus pés</title>
+    <link rel="icon" href="assets/logo/logo-mark.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=7" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Mundo Tênis — início">
+          <img
+            class="brand__mark"
+            src="assets/logo/logo-mark.png"
+            alt="Marca Mundo Tênis"
+            width="42"
+            height="42"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Mundo Tênis</span>
+            <span class="brand__slogan">O mundo aos seus pés.</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          data-nav-toggle
+        >
+          <span class="sr-only">Abrir menu</span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav" id="menu-principal" data-nav>
+          <a class="nav__link" href="index.html" aria-current="page">Início</a>
+          <a class="nav__link" href="pages/catalogo.html">Catálogo</a>
+          <a class="nav__link" href="pages/sobre.html">Sobre</a>
+          <a class="nav__link" href="pages/cadastro.html">Cadastro</a>
+          <a class="btn btn--primary" href="pages/cadastro.html">Ganhe um cupom</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section
+        class="brands-carousel"
+        aria-label="Marcas parceiras"
+        data-brands-carousel
+      >
+        <div class="brands-carousel__viewport">
+          <div class="brands-carousel__track" data-brands-track>
+            <ul class="brands-carousel__list">
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/nike.png?v=2" alt="Nike" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/adidas.png?v=2" alt="Adidas" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/asics.png?v=2" alt="Asics" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/fila.png?v=2" alt="Fila" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/mizuno.png?v=2" alt="Mizuno" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/vans.png?v=2" alt="Vans" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/reebok.png?v=2" alt="Reebok" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/puma.png?v=2" alt="Puma" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/newbalance.png?v=2" alt="New Balance" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/underarmour.png?v=2" alt="Under Armour" height="40" />
+              </li>
+            </ul>
+            <ul class="brands-carousel__list" aria-hidden="true">
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/nike.png?v=2" alt="" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/adidas.png?v=2" alt="" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/asics.png?v=2" alt="" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/fila.png?v=2" alt="" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/mizuno.png?v=2" alt="" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/vans.png?v=2" alt="" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/reebok.png?v=2" alt="" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/puma.png?v=2" alt="" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/newbalance.png?v=2" alt="" height="40" />
+              </li>
+              <li class="brands-carousel__item">
+                <img src="assets/brands/official/underarmour.png?v=2" alt="" height="40" />
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="hero" aria-label="Destaque principal">
+        <div class="hero__content">
+          <p class="hero__brand">Mundo Tênis</p>
+          <h1 class="hero__title">O mundo aos seus pés.</h1>
+          <p class="hero__text">
+            Nacionais e importados com performance, estilo e o próximo passo que
+            você vai lembrar.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="pages/catalogo.html">Ver coleção</a>
+            <a class="btn btn--ghost" href="pages/cadastro.html"
+              >Cadastrar e concorrer</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="destaques">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="caption">Curadoria da semana</p>
+            <h2>Modelos que marcam o ritmo</h2>
+            <p class="lead">
+              Seleção de running, street e lifestyle — nacionais e importados —
+              com foco em conforto e visual.
+            </p>
+          </div>
+
+          <div class="product-grid">
+            <article class="product reveal">
+              <div class="product__media">
+                <span class="product__tag">Nacional</span>
+                <img
+                  src="assets/images/produto-runner.jpg"
+                  alt="Tênis runner branco e preto"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h3 class="product__title">Pulse Runner Pro</h3>
+                <div class="product__meta">
+                  <span class="product__price">R$ 449,90</span>
+                  <span class="product__origin">Brasil</span>
+                </div>
+              </div>
+              <a class="btn btn--ghost" href="pages/catalogo.html">Ver detalhes</a>
+            </article>
+
+            <article class="product reveal">
+              <div class="product__media">
+                <span class="product__tag">Importado</span>
+                <img
+                  src="assets/images/produto-street.jpg"
+                  alt="Tênis street colorido high-top"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h3 class="product__title">Urban Rise High</h3>
+                <div class="product__meta">
+                  <span class="product__price">R$ 789,90</span>
+                  <span class="product__origin">EUA</span>
+                </div>
+              </div>
+              <a class="btn btn--ghost" href="pages/catalogo.html">Ver detalhes</a>
+            </article>
+
+            <article class="product reveal">
+              <div class="product__media">
+                <span class="product__tag">Lifestyle</span>
+                <img
+                  src="assets/images/produto-lifestyle.jpg"
+                  alt="Tênis lifestyle bege e navy"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h3 class="product__title">Coast Daily</h3>
+                <div class="product__meta">
+                  <span class="product__price">R$ 529,90</span>
+                  <span class="product__origin">Europa</span>
+                </div>
+              </div>
+              <a class="btn btn--ghost" href="pages/catalogo.html">Ver detalhes</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="experiencia">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="caption">Por que Mundo Tênis</p>
+            <h2>Usabilidade pensada para o seu passo</h2>
+            <p class="lead">
+              Navegação clara, botões acessíveis e catálogo responsivo — do
+              celular ao desktop.
+            </p>
+          </div>
+
+          <div class="highlights">
+            <article class="highlight reveal">
+              <span class="highlight__icon" aria-hidden="true">👟</span>
+              <h3 class="highlight__title">Nacionais &amp; importados</h3>
+              <p class="highlight__text">
+                Linhas locais com entrega rápida e lançamentos internacionais
+                selecionados.
+              </p>
+            </article>
+            <article class="highlight reveal">
+              <span class="highlight__icon" aria-hidden="true">📱</span>
+              <h3 class="highlight__title">100% responsivo</h3>
+              <p class="highlight__text">
+                Fotos, títulos e CTAs se adaptam a qualquer tela sem perder
+                hierarquia.
+              </p>
+            </article>
+            <article class="highlight reveal">
+              <span class="highlight__icon" aria-hidden="true">🎁</span>
+              <h3 class="highlight__title">Prêmio surpresa</h3>
+              <p class="highlight__text">
+                Cadastre-se e concorra a cupons exclusivos na sua primeira
+                compra.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container reveal">
+          <div class="cta-band">
+            <div class="cta-band__glow" aria-hidden="true"></div>
+            <div>
+              <p class="caption" style="color: rgba(14, 15, 18, 0.7)">
+                Cadastro + cupom
+              </p>
+              <h2>Concorra a um prêmio surpresa</h2>
+              <p>
+                Preencha seus dados, ative o cupom e fique por dentro das
+                novidades Mundo Tênis.
+              </p>
+            </div>
+            <a class="btn btn--dark" href="pages/cadastro.html"
+              >Quero meu cupom</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-brand__name">Mundo Tênis</p>
+            <p class="footer-brand__slogan">O mundo aos seus pés.</p>
+            <p style="color: var(--color-mist); max-width: 32ch">
+              Loja especializada em tênis nacionais e importados para performance
+              e estilo urbano.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Navegação</h3>
+            <a href="index.html">Início</a>
+            <a href="pages/catalogo.html">Catálogo</a>
+            <a href="pages/sobre.html">Sobre</a>
+            <a href="pages/cadastro.html">Cadastro</a>
+          </div>
+          <div class="footer-col">
+            <h3>Contato</h3>
+            <a href="mailto:contato@mundotenis.com.br">contato@mundotenis.com.br</a>
+            <a href="tel:+5511999990000">(11) 99999-0000</a>
+            <a href="pages/cadastro.html">Newsletter &amp; cupom</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Mundo Tênis. Todos os direitos reservados.</span>
+          <span>Nacionais · Importados · Lifestyle</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+  </body>
+</html>

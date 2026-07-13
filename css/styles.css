@@ -1,0 +1,1314 @@
+/* Mundo Tenis — CSS unico (sem @import) — compativel com Live Server */
+
+/* ===== css\variables.css ===== */
+/* =========================================================
+   Mundo Tênis — Design Tokens
+   Segmento: identidade visual (cores, tipografia, espaçamento)
+   ========================================================= */
+
+:root {
+  /* Marca */
+  --brand-name: "Mundo Tênis";
+  --brand-slogan: "O mundo aos seus pés.";
+
+  /* Paleta — asfalto esportivo + lima elétrica */
+  --color-ink: #0e0f12;
+  --color-ink-soft: #1a1c22;
+  --color-asphalt: #242830;
+  --color-steel: #3d4450;
+  --color-mist: #9aa3b2;
+  --color-cloud: #e8ebf0;
+  --color-snow: #f7f8fa;
+  --color-white: #ffffff;
+
+  --color-lime: #c8f542;
+  --color-lime-deep: #a8d12a;
+  --color-lime-glow: rgba(200, 245, 66, 0.22);
+  --color-coral: #ff5a3c;
+  --color-teal: #2ec4b6;
+
+  --color-success: #2ecc71;
+  --color-error: #e74c3c;
+  --color-warning: #f39c12;
+
+  /* Gradientes */
+  --gradient-hero:
+    linear-gradient(
+      135deg,
+      rgba(14, 15, 18, 0.92) 0%,
+      rgba(26, 28, 34, 0.75) 45%,
+      rgba(200, 245, 66, 0.18) 100%
+    ),
+    radial-gradient(ellipse at 80% 20%, rgba(46, 196, 182, 0.25), transparent 50%);
+
+  --gradient-surface:
+    linear-gradient(160deg, #1a1c22 0%, #0e0f12 55%, #1f2430 100%);
+
+  --gradient-lime:
+    linear-gradient(135deg, #c8f542 0%, #2ec4b6 100%);
+
+  --gradient-cta:
+    linear-gradient(90deg, #c8f542 0%, #a8d12a 50%, #2ec4b6 100%);
+
+  --gradient-section:
+    linear-gradient(180deg, #0e0f12 0%, #1a1c22 50%, #0e0f12 100%);
+
+  /* Tipografia */
+  --font-display: "Syne", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-accent: "Space Grotesk", sans-serif;
+
+  --fs-hero: clamp(2.25rem, 5.5vw, 4.25rem);
+  --fs-h1: clamp(2rem, 4vw, 3.25rem);
+  --fs-h2: clamp(1.5rem, 3vw, 2.25rem);
+  --fs-h3: clamp(1.15rem, 2vw, 1.5rem);
+  --fs-lead: clamp(1.05rem, 1.6vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-caption: 0.8125rem;
+  --fs-label: 0.75rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-body: 1.65;
+
+  --ls-tight: -0.03em;
+  --ls-wide: 0.12em;
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --container: min(1120px, calc(100% - 2.5rem));
+  --header-h: 4.25rem;
+
+  /* Raios e sombra */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --shadow-lime: 0 8px 28px rgba(200, 245, 66, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-med: 420ms;
+  --duration-slow: 800ms;
+
+  /* Foco acessível */
+  --focus-ring: 0 0 0 3px var(--color-ink), 0 0 0 5px var(--color-lime);
+}
+
+
+/* ===== css\base.css ===== */
+/* =========================================================
+   Mundo Tênis — Base / Reset
+   Segmento: tipografia global e elementos semânticos
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--color-cloud);
+  background-color: var(--color-ink);
+  background-image: var(--gradient-surface);
+  background-attachment: scroll;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: var(--color-lime);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  color: var(--color-white);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--color-white);
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-snug);
+  color: var(--color-mist);
+  max-width: 38ch;
+}
+
+.caption {
+  font-family: var(--font-accent);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--color-lime);
+  font-weight: var(--fw-medium);
+}
+
+.label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+
+/* ===== css\components.css ===== */
+/* =========================================================
+   Mundo Tênis — Layout
+   Segmento: header, hero, seções, grid, footer
+   ========================================================= */
+
+.container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  backdrop-filter: blur(16px);
+  background: rgba(14, 15, 18, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background var(--duration-med) var(--ease-out),
+    box-shadow var(--duration-med) var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  background: rgba(14, 15, 18, 0.94);
+  box-shadow: var(--shadow-soft);
+}
+
+.header-inner {
+  width: var(--container);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-white);
+  min-width: 0;
+}
+
+.brand:hover {
+  color: var(--color-white);
+  opacity: 0.9;
+}
+
+.brand__mark {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: 1.05rem;
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
+}
+
+.brand__slogan {
+  font-size: 0.65rem;
+  color: var(--color-mist);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.nav__link {
+  font-family: var(--font-accent);
+  font-size: 0.9rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-cloud);
+  position: relative;
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-med) var(--ease-out);
+}
+
+.nav__link:hover,
+.nav__link[aria-current="page"] {
+  color: var(--color-white);
+}
+
+.nav__link:hover::after,
+.nav__link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+}
+
+.nav-toggle__bar::before,
+.nav-toggle__bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+}
+
+.nav-toggle__bar::before {
+  top: -6px;
+}
+
+.nav-toggle__bar::after {
+  top: 6px;
+}
+
+/* ===== Carrossel de marcas ===== */
+.brands-carousel {
+  position: relative;
+  z-index: 2;
+  margin-top: 4.25rem;
+  padding: 0.85rem 0;
+  background: #12141a;
+  border-bottom: 1px solid rgba(200, 245, 66, 0.18);
+  overflow: hidden;
+}
+
+.brands-carousel::before,
+.brands-carousel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(40px, 8vw, 100px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.brands-carousel::before {
+  left: 0;
+  background: linear-gradient(90deg, #12141a 0%, transparent 100%);
+}
+
+.brands-carousel::after {
+  right: 0;
+  background: linear-gradient(270deg, #12141a 0%, transparent 100%);
+}
+
+.brands-carousel__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.brands-carousel__track {
+  display: flex;
+  width: max-content;
+  animation: brandsMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.brands-carousel:hover .brands-carousel__track,
+.brands-carousel:focus-within .brands-carousel__track {
+  animation-play-state: paused;
+}
+
+.brands-carousel__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  list-style: none;
+  margin: 0;
+  padding: 0 2rem;
+  flex-shrink: 0;
+}
+
+.brands-carousel__item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7rem;
+  opacity: 0.72;
+  transition: opacity 180ms ease, transform 180ms ease, filter 180ms ease;
+  filter: grayscale(0.15);
+}
+
+.brands-carousel__item:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  filter: grayscale(0) drop-shadow(0 0 10px rgba(200, 245, 66, 0.25));
+}
+
+.brands-carousel__item img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+@keyframes brandsMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands-carousel__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+
+  .brands-carousel__list[aria-hidden="true"] {
+    display: none;
+  }
+
+  .brands-carousel__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+  }
+}
+
+/* ---------- Hero (full-bleed) ---------- */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 5.5rem);
+  min-height: calc(100dvh - 5.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 4rem 0 4rem;
+  background-color: #0e0f12;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(14, 15, 18, 0.92) 0%,
+      rgba(26, 28, 34, 0.72) 45%,
+      rgba(200, 245, 66, 0.16) 100%
+    ),
+    url("../assets/images/hero-tenis.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero__media,
+.hero__overlay {
+  display: none;
+}
+
+.hero__content {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__brand {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  color: #c8f542;
+  margin-bottom: 0.75rem;
+}
+
+.hero__title {
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  line-height: 1.1;
+  max-width: 16ch;
+  margin-bottom: 1rem;
+  overflow: visible;
+}
+
+.hero__text {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: #e8ebf0;
+  max-width: 36ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero__scroll {
+  display: none;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: var(--space-9) 0;
+  position: relative;
+}
+
+.section--alt {
+  background: var(--gradient-section);
+}
+
+.section__head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  max-width: 40rem;
+}
+
+.section__head .lead {
+  max-width: 48ch;
+}
+
+/* ---------- Product grid ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.product {
+  display: grid;
+  gap: var(--space-4);
+  transition: transform var(--duration-med) var(--ease-out);
+}
+
+.product:hover {
+  transform: translateY(-6px);
+}
+
+.product__media {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-asphalt);
+  position: relative;
+}
+
+.product__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.product:hover .product__media img {
+  transform: scale(1.06);
+}
+
+.product__tag {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  font-size: var(--fs-caption);
+  font-family: var(--font-accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--color-ink);
+  color: var(--color-lime);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+.product__title {
+  font-size: 1.15rem;
+}
+
+.product__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.product__price {
+  font-family: var(--font-accent);
+  font-weight: var(--fw-bold);
+  color: var(--color-white);
+  font-size: 1.1rem;
+}
+
+.product__origin {
+  font-size: var(--fs-caption);
+  color: var(--color-mist);
+}
+
+/* ---------- Highlights strip ---------- */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-7) 0;
+}
+
+.highlight {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.highlight__icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.highlight__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-white);
+}
+
+.highlight__text {
+  color: var(--color-mist);
+  font-size: 0.95rem;
+  max-width: 28ch;
+}
+
+/* ---------- CTA band ---------- */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background: var(--gradient-lime);
+  color: var(--color-ink);
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  grid-template-columns: 1.4fr auto;
+}
+
+.cta-band h2 {
+  color: var(--color-ink);
+  max-width: 16ch;
+}
+
+.cta-band p {
+  color: rgba(14, 15, 18, 0.78);
+  max-width: 42ch;
+  margin-top: var(--space-3);
+}
+
+.cta-band__glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -60px;
+  top: -80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-7) 0 var(--space-6);
+  background: var(--color-ink);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-7);
+}
+
+.footer-brand__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: 1.35rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+
+.footer-brand__slogan {
+  color: var(--color-mist);
+  margin-bottom: var(--space-4);
+}
+
+.footer-col h3 {
+  font-size: 0.95rem;
+  margin-bottom: var(--space-4);
+  color: var(--color-lime);
+  font-family: var(--font-accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
+}
+
+.footer-col a {
+  display: block;
+  color: var(--color-mist);
+  padding: 0.25rem 0;
+}
+
+.footer-col a:hover {
+  color: var(--color-white);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: var(--fs-caption);
+  color: var(--color-mist);
+}
+
+/* Reveal desativado — conteúdo sempre visível */
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .product-grid,
+  .highlights,
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cta-band {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-4);
+    background: rgba(14, 15, 18, 0.98);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--duration-med) var(--ease-out),
+      opacity var(--duration-med) var(--ease-out);
+  }
+
+  .nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav__link {
+    padding: var(--space-4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-grid,
+  .highlights,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__content {
+    padding-bottom: 0;
+  }
+
+  .brand__slogan {
+    display: none;
+  }
+}
+
+
+/* ===== css\components-ui.css ===== */
+/* =========================================================
+   Mundo Tênis — Componentes de UI
+   Segmento: botões, badges, alerts, página interna
+   ========================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-accent);
+  font-weight: var(--fw-semibold);
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--color-lime);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-lime);
+}
+
+.btn--primary:hover {
+  background: var(--color-lime-deep);
+  color: var(--color-ink);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+}
+
+.btn--dark {
+  background: var(--color-ink);
+  color: var(--color-lime);
+}
+
+.btn--dark:hover {
+  background: var(--color-ink-soft);
+  color: var(--color-white);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-accent);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge--lime {
+  background: var(--color-lime-glow);
+  color: var(--color-lime);
+}
+
+.badge--coral {
+  background: rgba(255, 90, 60, 0.18);
+  color: var(--color-coral);
+}
+
+.page-hero {
+  padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-7);
+  background: var(--gradient-section);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.page-hero__inner {
+  width: var(--container);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-4);
+  max-width: 40rem;
+}
+
+.alert {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+}
+
+.alert--success {
+  background: rgba(46, 204, 113, 0.12);
+  border-color: rgba(46, 204, 113, 0.35);
+  color: #7dffb3;
+}
+
+.alert--error {
+  background: rgba(231, 76, 60, 0.12);
+  border-color: rgba(231, 76, 60, 0.35);
+  color: #ff9b92;
+}
+
+.alert--info {
+  background: var(--color-lime-glow);
+  border-color: rgba(200, 245, 66, 0.35);
+  color: var(--color-lime);
+}
+
+.coupon-preview {
+  margin-top: var(--space-4);
+  padding: var(--space-5);
+  border: 1px dashed rgba(200, 245, 66, 0.45);
+  border-radius: var(--radius-md);
+  background: rgba(200, 245, 66, 0.06);
+  text-align: center;
+}
+
+.coupon-preview__code {
+  font-family: var(--font-accent);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.18em;
+  color: var(--color-lime);
+  margin: var(--space-3) 0;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.filter-chip {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--color-cloud);
+  font-family: var(--font-accent);
+  font-size: 0.85rem;
+  transition: background var(--duration-fast), border-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.filter-chip:hover,
+.filter-chip.is-active {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-ink);
+}
+
+
+/* ===== css\forms.css ===== */
+/* =========================================================
+   Mundo Tênis — Formulários
+   Segmento: cadastro de cliente + cupom prêmio surpresa
+   ========================================================= */
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--space-7);
+  align-items: start;
+  padding: var(--space-8) 0 var(--space-9);
+}
+
+.form-panel,
+.form-aside {
+  background: rgba(26, 28, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.form-panel__title {
+  margin-bottom: var(--space-2);
+}
+
+.form-panel__lead {
+  color: var(--color-mist);
+  margin-bottom: var(--space-6);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.form-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-mist);
+}
+
+.form-group label .req {
+  color: var(--color-coral);
+  margin-left: 0.15rem;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 15, 18, 0.65);
+  color: var(--color-white);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.form-control::placeholder {
+  color: rgba(154, 163, 178, 0.7);
+}
+
+.form-control:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.form-control:focus {
+  border-color: var(--color-lime);
+  box-shadow: 0 0 0 3px var(--color-lime-glow);
+  outline: none;
+}
+
+.form-control.is-invalid {
+  border-color: var(--color-error);
+}
+
+.form-control.is-valid {
+  border-color: var(--color-success);
+}
+
+textarea.form-control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%9aa3b2' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.field-hint,
+.field-error {
+  font-size: 0.8rem;
+}
+
+.field-hint {
+  color: var(--color-mist);
+}
+
+.field-error {
+  color: #ff9b92;
+  display: none;
+}
+
+.form-group.has-error .field-error {
+  display: block;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  grid-column: 1 / -1;
+}
+
+.checkbox-row input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--color-lime);
+  flex-shrink: 0;
+}
+
+.checkbox-row label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.92rem;
+  font-weight: var(--fw-regular);
+  color: var(--color-cloud);
+  line-height: 1.45;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.form-aside h3 {
+  margin-bottom: var(--space-3);
+}
+
+.form-aside p {
+  color: var(--color-mist);
+  margin-bottom: var(--space-4);
+}
+
+.prize-list {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.prize-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.prize-item__icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.prize-item strong {
+  display: block;
+  color: var(--color-white);
+  font-family: var(--font-accent);
+  font-size: 0.95rem;
+  margin-bottom: 0.15rem;
+}
+
+.prize-item span {
+  color: var(--color-mist);
+  font-size: 0.85rem;
+}
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.form-success.is-visible {
+  display: block;
+}
+
+.form-success__icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+}
+
+.form-success h2 {
+  margin-bottom: var(--space-3);
+}
+
+.form-success p {
+  color: var(--color-mist);
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .form-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group--full,
+  .checkbox-row,
+  .form-actions {
+    grid-column: auto;
+  }
+}

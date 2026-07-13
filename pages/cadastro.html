@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cadastre-se no Mundo TÃªnis e concorra a um prÃªmio surpresa com cupom."
+    />
+    <title>Cadastro &amp; Cupom | Mundo TÃªnis</title>
+    <link rel="icon" href="../assets/logo/logo-mark.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css?v=3" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <a class="brand" href="../index.html" aria-label="Mundo TÃªnis â€” inÃ­cio">
+          <img
+            class="brand__mark"
+            src="../assets/logo/logo-mark.png"
+            alt="Marca Mundo TÃªnis"
+            width="42"
+            height="42"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Mundo TÃªnis</span>
+            <span class="brand__slogan">O mundo aos seus pÃ©s.</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          data-nav-toggle
+        >
+          <span class="sr-only">Abrir menu</span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav" id="menu-principal" data-nav>
+          <a class="nav__link" href="../index.html">InÃ­cio</a>
+          <a class="nav__link" href="catalogo.html">CatÃ¡logo</a>
+          <a class="nav__link" href="sobre.html">Sobre</a>
+          <a class="nav__link" href="cadastro.html" aria-current="page">Cadastro</a>
+          <a class="btn btn--primary" href="#form-cadastro">Ganhe um cupom</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-hero__inner">
+          <p class="caption">Cadastro do cliente</p>
+          <h1>Seus dados. Seu cupom. Seu prÃ³ximo passo.</h1>
+          <p class="lead">
+            Preencha o formulÃ¡rio completo para criar seu cadastro e concorrer ao
+            prÃªmio surpresa Mundo TÃªnis.
+          </p>
+        </div>
+      </section>
+
+      <div class="container form-layout" id="form-cadastro">
+        <section class="form-panel" aria-labelledby="titulo-form">
+          <div id="form-view">
+            <h2 class="form-panel__title" id="titulo-form">Dados do cliente</h2>
+            <p class="form-panel__lead">
+              Campos obrigatÃ³rios marcados com <span class="req">*</span>. Usamos
+              seus dados apenas para contato e participaÃ§Ã£o no sorteio.
+            </p>
+
+            <form id="cadastroForm" novalidate data-cadastro-form>
+              <div class="form-grid">
+                <div class="form-group form-group--full">
+                  <label for="nome">Nome completo <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="nome"
+                    name="nome"
+                    autocomplete="name"
+                    placeholder="Ex.: Ana Souza Silva"
+                    required
+                    minlength="3"
+                  />
+                  <span class="field-error">Informe o nome completo.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">E-mail <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="voce@email.com"
+                    required
+                  />
+                  <span class="field-error">Informe um e-mail vÃ¡lido.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="telefone">Telefone / WhatsApp <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    autocomplete="tel"
+                    placeholder="(11) 99999-0000"
+                    required
+                    inputmode="numeric"
+                    data-mask="phone"
+                  />
+                  <span class="field-error">Informe um telefone vÃ¡lido.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="cpf">CPF <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="cpf"
+                    name="cpf"
+                    placeholder="000.000.000-00"
+                    required
+                    inputmode="numeric"
+                    data-mask="cpf"
+                  />
+                  <span class="field-error">Informe um CPF vÃ¡lido.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="nascimento">Data de nascimento <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="date"
+                    id="nascimento"
+                    name="nascimento"
+                    required
+                  />
+                  <span class="field-error">Informe a data de nascimento.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="genero">GÃªnero</label>
+                  <select class="form-control" id="genero" name="genero">
+                    <option value="">Selecione</option>
+                    <option value="feminino">Feminino</option>
+                    <option value="masculino">Masculino</option>
+                    <option value="nao-binario">NÃ£o binÃ¡rio</option>
+                    <option value="outro">Outro</option>
+                    <option value="prefiro-nao-dizer">Prefiro nÃ£o dizer</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="tamanho">NumeraÃ§Ã£o preferida <span class="req">*</span></label>
+                  <select class="form-control" id="tamanho" name="tamanho" required>
+                    <option value="">Selecione</option>
+                    <option value="34">34</option>
+                    <option value="35">35</option>
+                    <option value="36">36</option>
+                    <option value="37">37</option>
+                    <option value="38">38</option>
+                    <option value="39">39</option>
+                    <option value="40">40</option>
+                    <option value="41">41</option>
+                    <option value="42">42</option>
+                    <option value="43">43</option>
+                    <option value="44">44</option>
+                    <option value="45">45</option>
+                  </select>
+                  <span class="field-error">Selecione a numeraÃ§Ã£o.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="estilo">Estilo favorito <span class="req">*</span></label>
+                  <select class="form-control" id="estilo" name="estilo" required>
+                    <option value="">Selecione</option>
+                    <option value="running">Running</option>
+                    <option value="street">Street / Skate</option>
+                    <option value="lifestyle">Lifestyle</option>
+                    <option value="treino">Treino / Academia</option>
+                    <option value="casual">Casual</option>
+                  </select>
+                  <span class="field-error">Selecione um estilo.</span>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label for="cep">CEP <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="cep"
+                    name="cep"
+                    placeholder="00000-000"
+                    required
+                    inputmode="numeric"
+                    data-mask="cep"
+                    maxlength="9"
+                  />
+                  <span class="field-hint">Buscamos o endereÃ§o automaticamente.</span>
+                  <span class="field-error">Informe um CEP vÃ¡lido.</span>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label for="rua">Rua / Avenida <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="rua"
+                    name="rua"
+                    autocomplete="street-address"
+                    required
+                  />
+                  <span class="field-error">Informe a rua.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="numero">NÃºmero <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="numero"
+                    name="numero"
+                    required
+                  />
+                  <span class="field-error">Informe o nÃºmero.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="complemento">Complemento</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="complemento"
+                    name="complemento"
+                    placeholder="Apto, bloco..."
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="bairro">Bairro <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="bairro"
+                    name="bairro"
+                    required
+                  />
+                  <span class="field-error">Informe o bairro.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="cidade">Cidade <span class="req">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="cidade"
+                    name="cidade"
+                    required
+                  />
+                  <span class="field-error">Informe a cidade.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="estado">Estado (UF) <span class="req">*</span></label>
+                  <select class="form-control" id="estado" name="estado" required>
+                    <option value="">UF</option>
+                    <option value="AC">AC</option>
+                    <option value="AL">AL</option>
+                    <option value="AP">AP</option>
+                    <option value="AM">AM</option>
+                    <option value="BA">BA</option>
+                    <option value="CE">CE</option>
+                    <option value="DF">DF</option>
+                    <option value="ES">ES</option>
+                    <option value="GO">GO</option>
+                    <option value="MA">MA</option>
+                    <option value="MT">MT</option>
+                    <option value="MS">MS</option>
+                    <option value="MG">MG</option>
+                    <option value="PA">PA</option>
+                    <option value="PB">PB</option>
+                    <option value="PR">PR</option>
+                    <option value="PE">PE</option>
+                    <option value="PI">PI</option>
+                    <option value="RJ">RJ</option>
+                    <option value="RN">RN</option>
+                    <option value="RS">RS</option>
+                    <option value="RO">RO</option>
+                    <option value="RR">RR</option>
+                    <option value="SC">SC</option>
+                    <option value="SP">SP</option>
+                    <option value="SE">SE</option>
+                    <option value="TO">TO</option>
+                  </select>
+                  <span class="field-error">Selecione o estado.</span>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label for="comoConheceu">Como conheceu a Mundo TÃªnis?</label>
+                  <select class="form-control" id="comoConheceu" name="comoConheceu">
+                    <option value="">Selecione</option>
+                    <option value="instagram">Instagram</option>
+                    <option value="indicacao">IndicaÃ§Ã£o</option>
+                    <option value="google">Google</option>
+                    <option value="loja-fisica">Loja fÃ­sica</option>
+                    <option value="outro">Outro</option>
+                  </select>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label for="mensagem">ObservaÃ§Ãµes / preferÃªncias</label>
+                  <textarea
+                    class="form-control"
+                    id="mensagem"
+                    name="mensagem"
+                    placeholder="Ex.: Prefiro modelos leves para corrida..."
+                    maxlength="400"
+                  ></textarea>
+                </div>
+
+                <div class="checkbox-row">
+                  <input type="checkbox" id="concorrer" name="concorrer" checked />
+                  <label for="concorrer">
+                    Quero concorrer ao <strong>prÃªmio surpresa</strong> e receber
+                    meu cupom exclusivo Mundo TÃªnis.
+                  </label>
+                </div>
+
+                <div class="checkbox-row">
+                  <input type="checkbox" id="newsletter" name="newsletter" checked />
+                  <label for="newsletter">
+                    Aceito receber novidades, lanÃ§amentos e ofertas por e-mail /
+                    WhatsApp.
+                  </label>
+                </div>
+
+                <div class="checkbox-row">
+                  <input type="checkbox" id="termos" name="termos" required />
+                  <label for="termos">
+                    Li e concordo com o uso dos meus dados para cadastro e
+                    participaÃ§Ã£o no sorteio. <span class="req">*</span>
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn--primary" type="submit">
+                    Cadastrar e gerar cupom
+                  </button>
+                  <button class="btn btn--ghost" type="reset">Limpar</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="form-success" id="form-success" aria-live="polite">
+            <div class="form-success__icon" aria-hidden="true">ðŸŽ‰</div>
+            <h2>Cadastro confirmado!</h2>
+            <p>
+              Obrigado, <strong data-success-name></strong>. VocÃª jÃ¡ estÃ¡ no
+              Mundo TÃªnis.
+            </p>
+            <div class="coupon-preview">
+              <p class="caption">Seu cupom prÃªmio surpresa</p>
+              <p class="coupon-preview__code" data-coupon-code>MT-XXXX</p>
+              <p class="field-hint">
+                Guarde este cÃ³digo. Ele pode ser usado na sua prÃ³xima compra
+                (sujeito Ã s regras do sorteio).
+              </p>
+            </div>
+            <a class="btn btn--primary" href="catalogo.html" style="margin-top: 1.5rem"
+              >Ir para o catÃ¡logo</a
+            >
+          </div>
+        </section>
+
+        <aside class="form-aside">
+          <span class="badge badge--lime">ðŸŽ PrÃªmio surpresa</span>
+          <h3 style="margin-top: 1rem">O que vocÃª concorre</h3>
+          <p>
+            Ao se cadastrar com o cupom ativado, vocÃª entra no sorteio mensal da
+            Mundo TÃªnis.
+          </p>
+          <div class="prize-list">
+            <div class="prize-item">
+              <span class="prize-item__icon" aria-hidden="true">ðŸ‘Ÿ</span>
+              <div>
+                <strong>TÃªnis surpresa</strong>
+                <span>Modelo nacional ou importado atÃ© R$ 500</span>
+              </div>
+            </div>
+            <div class="prize-item">
+              <span class="prize-item__icon" aria-hidden="true">ðŸ·ï¸</span>
+              <div>
+                <strong>Cupom de desconto</strong>
+                <span>AtÃ© 20% off na primeira compra</span>
+              </div>
+            </div>
+            <div class="prize-item">
+              <span class="prize-item__icon" aria-hidden="true">ðŸšš</span>
+              <div>
+                <strong>Frete grÃ¡tis</strong>
+                <span>Em pedidos selecionados na sua regiÃ£o</span>
+              </div>
+            </div>
+          </div>
+          <div class="alert alert--info">
+            Dica: mantenha e-mail e WhatsApp atualizados para receber o aviso do
+            sorteio.
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border: 0; padding-top: 0">
+          <span>&copy; 2026 Mundo TÃªnis</span>
+          <span>Cadastro seguro Â· Cupom exclusivo</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/script.js" defer></script>
+  </body>
+</html>

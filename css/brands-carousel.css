@@ -1,0 +1,116 @@
+/* =========================================================
+   Mundo Tênis — Carrossel de marcas
+   Segmento: faixa acima do hero
+   ========================================================= */
+
+.brands-carousel {
+  position: relative;
+  z-index: 2;
+  margin-top: var(--header-h, 4.25rem);
+  padding: 0.85rem 0;
+  background: #12141a;
+  border-bottom: 1px solid rgba(200, 245, 66, 0.18);
+  overflow: hidden;
+}
+
+.brands-carousel::before,
+.brands-carousel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(40px, 8vw, 100px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.brands-carousel::before {
+  left: 0;
+  background: linear-gradient(90deg, #12141a 0%, transparent 100%);
+}
+
+.brands-carousel::after {
+  right: 0;
+  background: linear-gradient(270deg, #12141a 0%, transparent 100%);
+}
+
+.brands-carousel__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.brands-carousel__track {
+  display: flex;
+  width: max-content;
+  animation: brandsMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.brands-carousel:hover .brands-carousel__track,
+.brands-carousel:focus-within .brands-carousel__track {
+  animation-play-state: paused;
+}
+
+.brands-carousel__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  list-style: none;
+  margin: 0;
+  padding: 0 2rem;
+  flex-shrink: 0;
+}
+
+.brands-carousel__item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7rem;
+  opacity: 0.72;
+  transition: opacity 180ms ease, transform 180ms ease, filter 180ms ease;
+  filter: grayscale(0.15);
+}
+
+.brands-carousel__item:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  filter: grayscale(0) drop-shadow(0 0 10px rgba(200, 245, 66, 0.25));
+}
+
+.brands-carousel__item img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+@keyframes brandsMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands-carousel__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+
+  .brands-carousel__list[aria-hidden="true"] {
+    display: none;
+  }
+
+  .brands-carousel__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+  }
+}

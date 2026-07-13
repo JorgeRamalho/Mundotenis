@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CatÃ¡logo Mundo TÃªnis â€” tÃªnis nacionais e importados."
+    />
+    <title>CatÃ¡logo | Mundo TÃªnis</title>
+    <link rel="icon" href="../assets/logo/logo-mark.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css?v=3" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <a class="brand" href="../index.html" aria-label="Mundo TÃªnis â€” inÃ­cio">
+          <img
+            class="brand__mark"
+            src="../assets/logo/logo-mark.png"
+            alt="Marca Mundo TÃªnis"
+            width="42"
+            height="42"
+          />
+          <span class="brand__text">
+            <span class="brand__name">Mundo TÃªnis</span>
+            <span class="brand__slogan">O mundo aos seus pÃ©s.</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          data-nav-toggle
+        >
+          <span class="sr-only">Abrir menu</span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav" id="menu-principal" data-nav>
+          <a class="nav__link" href="../index.html">InÃ­cio</a>
+          <a class="nav__link" href="catalogo.html" aria-current="page">CatÃ¡logo</a>
+          <a class="nav__link" href="sobre.html">Sobre</a>
+          <a class="nav__link" href="cadastro.html">Cadastro</a>
+          <a class="btn btn--primary" href="cadastro.html">Ganhe um cupom</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-hero__inner">
+          <p class="caption">CatÃ¡logo</p>
+          <h1>Nacionais e importados</h1>
+          <p class="lead">
+            Filtre por origem e estilo. Fotos, preÃ§os e CTAs pensados para
+            mobile e desktop.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="filter-bar" role="group" aria-label="Filtrar catÃ¡logo" data-filters>
+            <button class="filter-chip is-active" type="button" data-filter="all">
+              Todos
+            </button>
+            <button class="filter-chip" type="button" data-filter="nacional">
+              ðŸ‡§ðŸ‡· Nacional
+            </button>
+            <button class="filter-chip" type="button" data-filter="importado">
+              âœˆï¸ Importado
+            </button>
+            <button class="filter-chip" type="button" data-filter="running">
+              ðŸƒ Running
+            </button>
+            <button class="filter-chip" type="button" data-filter="street">
+              ðŸ›¹ Street
+            </button>
+            <button class="filter-chip" type="button" data-filter="lifestyle">
+              âœ¨ Lifestyle
+            </button>
+          </div>
+
+          <div class="product-grid" data-catalog>
+            <article
+              class="product reveal"
+              data-origin="nacional"
+              data-style="running"
+            >
+              <div class="product__media">
+                <span class="product__tag">Nacional</span>
+                <img
+                  src="../assets/images/produto-runner.jpg"
+                  alt="Pulse Runner Pro"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h2 class="product__title">Pulse Runner Pro</h2>
+                <div class="product__meta">
+                  <span class="product__price">R$ 449,90</span>
+                  <span class="product__origin">Running Â· BR</span>
+                </div>
+              </div>
+              <a class="btn btn--ghost" href="cadastro.html">Quero este modelo</a>
+            </article>
+
+            <article
+              class="product reveal"
+              data-origin="importado"
+              data-style="street"
+            >
+              <div class="product__media">
+                <span class="product__tag">Importado</span>
+                <img
+                  src="../assets/images/produto-street.jpg"
+                  alt="Urban Rise High"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h2 class="product__title">Urban Rise High</h2>
+                <div class="product__meta">
+                  <span class="product__price">R$ 789,90</span>
+                  <span class="product__origin">Street Â· EUA</span>
+                </div>
+              </div>
+              <a class="btn btn--ghost" href="cadastro.html">Quero este modelo</a>
+            </article>
+
+            <article
+              class="product reveal"
+              data-origin="importado"
+              data-style="lifestyle"
+            >
+              <div class="product__media">
+                <span class="product__tag">Lifestyle</span>
+                <img
+                  src="../assets/images/produto-lifestyle.jpg"
+                  alt="Coast Daily"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h2 class="product__title">Coast Daily</h2>
+                <div class="product__meta">
+                  <span class="product__price">R$ 529,90</span>
+                  <span class="product__origin">Lifestyle Â· EU</span>
+                </div>
+              </div>
+              <a class="btn btn--ghost" href="cadastro.html">Quero este modelo</a>
+            </article>
+
+            <article
+              class="product reveal"
+              data-origin="nacional"
+              data-style="lifestyle"
+            >
+              <div class="product__media">
+                <span class="product__tag">Nacional</span>
+                <img
+                  src="../assets/images/produto-lifestyle.jpg"
+                  alt="Lapa Soft Walk"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h2 class="product__title">Lapa Soft Walk</h2>
+                <div class="product__meta">
+                  <span class="product__price">R$ 319,90</span>
+                  <span class="product__origin">Lifestyle Â· BR</span>
+                </div>
+              </div>
+              <a class="btn btn--ghost" href="cadastro.html">Quero este modelo</a>
+            </article>
+
+            <article
+              class="product reveal"
+              data-origin="importado"
+              data-style="running"
+            >
+              <div class="product__media">
+                <span class="product__tag">Importado</span>
+                <img
+                  src="../assets/images/produto-runner.jpg"
+                  alt="Velocity Air Max"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h2 class="product__title">Velocity Air Max</h2>
+                <div class="product__meta">
+                  <span class="product__price">R$ 899,90</span>
+                  <span class="product__origin">Running Â· JP</span>
+                </div>
+              </div>
+              <a class="btn btn--ghost" href="cadastro.html">Quero este modelo</a>
+            </article>
+
+            <article
+              class="product reveal"
+              data-origin="nacional"
+              data-style="street"
+            >
+              <div class="product__media">
+                <span class="product__tag">Nacional</span>
+                <img
+                  src="../assets/images/produto-street.jpg"
+                  alt="Skate District"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h2 class="product__title">Skate District</h2>
+                <div class="product__meta">
+                  <span class="product__price">R$ 379,90</span>
+                  <span class="product__origin">Street Â· BR</span>
+                </div>
+              </div>
+              <a class="btn btn--ghost" href="cadastro.html">Quero este modelo</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-brand__name">Mundo TÃªnis</p>
+            <p class="footer-brand__slogan">O mundo aos seus pÃ©s.</p>
+          </div>
+          <div class="footer-col">
+            <h3>NavegaÃ§Ã£o</h3>
+            <a href="../index.html">InÃ­cio</a>
+            <a href="catalogo.html">CatÃ¡logo</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="cadastro.html">Cadastro</a>
+          </div>
+          <div class="footer-col">
+            <h3>Contato</h3>
+            <a href="mailto:contato@mundotenis.com.br">contato@mundotenis.com.br</a>
+            <a href="tel:+5511999990000">(11) 99999-0000</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Mundo TÃªnis</span>
+          <span>CatÃ¡logo responsivo</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/script.js" defer></script>
+  </body>
+</html>
