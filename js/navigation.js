@@ -18,15 +18,29 @@ export function initHeader() {
   window.addEventListener("scroll", onScroll, { passive: true });
 
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
+    const setNavOpen = (open) => {
+      nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      const label = toggle.querySelector(".sr-only");
+      if (label) {
+        label.textContent = open ? "Fechar menu" : "Abrir menu";
+      }
+      if (open) {
+        nav.removeAttribute("inert");
+      } else {
+        nav.setAttribute("inert", "");
+      }
+    };
+
+    setNavOpen(false);
+
+    toggle.addEventListener("click", () => {
+      setNavOpen(!nav.classList.contains("is-open"));
     });
 
     nav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
+        setNavOpen(false);
       });
     });
   }

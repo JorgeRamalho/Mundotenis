@@ -22,15 +22,29 @@
     window.addEventListener("scroll", onScroll, { passive: true });
 
     if (toggle && nav) {
-      toggle.addEventListener("click", function () {
-        var open = nav.classList.toggle("is-open");
+      function setNavOpen(open) {
+        nav.classList.toggle("is-open", open);
         toggle.setAttribute("aria-expanded", String(open));
+        var label = toggle.querySelector(".sr-only");
+        if (label) {
+          label.textContent = open ? "Fechar menu" : "Abrir menu";
+        }
+        if (open) {
+          nav.removeAttribute("inert");
+        } else {
+          nav.setAttribute("inert", "");
+        }
+      }
+
+      setNavOpen(false);
+
+      toggle.addEventListener("click", function () {
+        setNavOpen(!nav.classList.contains("is-open"));
       });
 
       nav.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
-          nav.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
+          setNavOpen(false);
         });
       });
     }
@@ -290,10 +304,94 @@
     });
   }
 
+  /* ---------- Hero slideshow ---------- */
+  function initHeroSlider() {
+    var hero = document.querySelector("[data-hero]");
+    if (!hero) return;
+
+    var slides = hero.querySelectorAll(".hero__slide");
+    var brandEl = hero.querySelector("[data-hero-brand]");
+    var dotsWrap = hero.querySelector("[data-hero-dots]");
+    var prevBtn = hero.querySelector("[data-hero-prev]");
+    var nextBtn = hero.querySelector("[data-hero-next]");
+    if (!slides.length) return;
+
+    var index = 0;
+    var timer = null;
+    var delay = 5000;
+    var reduceMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function goTo(next) {
+      slides[index].classList.remove("is-active");
+      if (dotsWrap && dotsWrap.children[index]) {
+        dotsWrap.children[index].classList.remove("is-active");
+      }
+
+      index = (next + slides.length) % slides.length;
+
+      slides[index].classList.add("is-active");
+      if (dotsWrap && dotsWrap.children[index]) {
+        dotsWrap.children[index].classList.add("is-active");
+      }
+      if (brandEl) {
+        brandEl.textContent = slides[index].getAttribute("data-brand") || "";
+      }
+    }
+
+    function start() {
+      if (reduceMotion || slides.length < 2) return;
+      stop();
+      timer = window.setInterval(function () {
+        goTo(index + 1);
+      }, delay);
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    if (dotsWrap) {
+      slides.forEach(function (_slide, i) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "hero__dot" + (i === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", "Ir para foto " + (i + 1));
+        dot.addEventListener("click", function () {
+          goTo(i);
+          start();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        goTo(index - 1);
+        start();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        goTo(index + 1);
+        start();
+      });
+    }
+
+    hero.addEventListener("mouseenter", stop);
+    hero.addEventListener("mouseleave", start);
+    start();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initHeader();
     initReveal();
     initCatalogFilters();
     initCadastroForm();
+    initHeroSlider();
   });
 })();

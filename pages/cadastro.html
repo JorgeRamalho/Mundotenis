@@ -1,36 +1,43 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Cadastre-se no Mundo TÃªnis e concorra a um prÃªmio surpresa com cupom."
+      content="Cadastre-se no Mundo Tênis e concorra a um prêmio surpresa com cupom."
     />
-    <title>Cadastro &amp; Cupom | Mundo TÃªnis</title>
+    <title>Cadastro &amp; Cupom | Mundo Tênis</title>
     <link rel="icon" href="../assets/logo/logo-mark.png" type="image/png" />
+    <meta name="theme-color" content="#0E0F12" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Cadastro & Cupom | Mundo Tênis" />
+    <meta property="og:description" content="Cadastre-se no Mundo Tênis e concorra a um prêmio surpresa com cupom." />
+    <meta property="og:image" content="../assets/logo/logo-horizontal.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/styles.css?v=3" />
+    <link rel="stylesheet" href="../css/styles.css?v=12" />
   </head>
   <body>
     <header class="site-header" data-header>
       <div class="header-inner">
-        <a class="brand" href="../index.html" aria-label="Mundo TÃªnis â€” inÃ­cio">
+        <a class="brand" href="../index.html" aria-label="Mundo Tênis — início">
           <img
             class="brand__mark"
             src="../assets/logo/logo-mark.png"
-            alt="Marca Mundo TÃªnis"
+            alt="Marca Mundo Tênis"
             width="42"
             height="42"
           />
           <span class="brand__text">
-            <span class="brand__name">Mundo TÃªnis</span>
-            <span class="brand__slogan">O mundo aos seus pÃ©s.</span>
+            <span class="brand__name">Mundo Tênis</span>
+            <span class="brand__slogan">O mundo aos seus pés.</span>
           </span>
         </a>
 
@@ -46,8 +53,8 @@
         </button>
 
         <nav class="nav" id="menu-principal" data-nav>
-          <a class="nav__link" href="../index.html">InÃ­cio</a>
-          <a class="nav__link" href="catalogo.html">CatÃ¡logo</a>
+          <a class="nav__link" href="../index.html">Início</a>
+          <a class="nav__link" href="catalogo.html">Catálogo</a>
           <a class="nav__link" href="sobre.html">Sobre</a>
           <a class="nav__link" href="cadastro.html" aria-current="page">Cadastro</a>
           <a class="btn btn--primary" href="#form-cadastro">Ganhe um cupom</a>
@@ -59,10 +66,10 @@
       <section class="page-hero">
         <div class="page-hero__inner">
           <p class="caption">Cadastro do cliente</p>
-          <h1>Seus dados. Seu cupom. Seu prÃ³ximo passo.</h1>
+          <h1>Seus dados. Seu cupom. Seu próximo passo.</h1>
           <p class="lead">
-            Preencha o formulÃ¡rio completo para criar seu cadastro e concorrer ao
-            prÃªmio surpresa Mundo TÃªnis.
+            Preencha o formulário completo para criar seu cadastro e concorrer ao
+            prêmio surpresa Mundo Tênis.
           </p>
         </div>
       </section>
@@ -72,8 +79,8 @@
           <div id="form-view">
             <h2 class="form-panel__title" id="titulo-form">Dados do cliente</h2>
             <p class="form-panel__lead">
-              Campos obrigatÃ³rios marcados com <span class="req">*</span>. Usamos
-              seus dados apenas para contato e participaÃ§Ã£o no sorteio.
+              Campos obrigatórios marcados com <span class="req">*</span>. Usamos
+              seus dados apenas para contato e participação no sorteio.
             </p>
 
             <form id="cadastroForm" novalidate data-cadastro-form>
@@ -104,7 +111,7 @@
                     placeholder="voce@email.com"
                     required
                   />
-                  <span class="field-error">Informe um e-mail vÃ¡lido.</span>
+                  <span class="field-error">Informe um e-mail válido.</span>
                 </div>
 
                 <div class="form-group">
@@ -120,7 +127,7 @@
                     inputmode="numeric"
                     data-mask="phone"
                   />
-                  <span class="field-error">Informe um telefone vÃ¡lido.</span>
+                  <span class="field-error">Informe um telefone válido.</span>
                 </div>
 
                 <div class="form-group">
@@ -135,7 +142,7 @@
                     inputmode="numeric"
                     data-mask="cpf"
                   />
-                  <span class="field-error">Informe um CPF vÃ¡lido.</span>
+                  <span class="field-error">Informe um CPF válido.</span>
                 </div>
 
                 <div class="form-group">
@@ -151,19 +158,19 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="genero">GÃªnero</label>
+                  <label for="genero">Gênero</label>
                   <select class="form-control" id="genero" name="genero">
                     <option value="">Selecione</option>
                     <option value="feminino">Feminino</option>
                     <option value="masculino">Masculino</option>
-                    <option value="nao-binario">NÃ£o binÃ¡rio</option>
+                    <option value="nao-binario">Não binário</option>
                     <option value="outro">Outro</option>
-                    <option value="prefiro-nao-dizer">Prefiro nÃ£o dizer</option>
+                    <option value="prefiro-nao-dizer">Prefiro não dizer</option>
                   </select>
                 </div>
 
                 <div class="form-group">
-                  <label for="tamanho">NumeraÃ§Ã£o preferida <span class="req">*</span></label>
+                  <label for="tamanho">Numeração preferida <span class="req">*</span></label>
                   <select class="form-control" id="tamanho" name="tamanho" required>
                     <option value="">Selecione</option>
                     <option value="34">34</option>
@@ -179,7 +186,7 @@
                     <option value="44">44</option>
                     <option value="45">45</option>
                   </select>
-                  <span class="field-error">Selecione a numeraÃ§Ã£o.</span>
+                  <span class="field-error">Selecione a numeração.</span>
                 </div>
 
                 <div class="form-group">
@@ -208,8 +215,8 @@
                     data-mask="cep"
                     maxlength="9"
                   />
-                  <span class="field-hint">Buscamos o endereÃ§o automaticamente.</span>
-                  <span class="field-error">Informe um CEP vÃ¡lido.</span>
+                  <span class="field-hint">Buscamos o endereço automaticamente.</span>
+                  <span class="field-error">Informe um CEP válido.</span>
                 </div>
 
                 <div class="form-group form-group--full">
@@ -226,7 +233,7 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="numero">NÃºmero <span class="req">*</span></label>
+                  <label for="numero">Número <span class="req">*</span></label>
                   <input
                     class="form-control"
                     type="text"
@@ -234,7 +241,7 @@
                     name="numero"
                     required
                   />
-                  <span class="field-error">Informe o nÃºmero.</span>
+                  <span class="field-error">Informe o número.</span>
                 </div>
 
                 <div class="form-group">
@@ -308,19 +315,19 @@
                 </div>
 
                 <div class="form-group form-group--full">
-                  <label for="comoConheceu">Como conheceu a Mundo TÃªnis?</label>
+                  <label for="comoConheceu">Como conheceu a Mundo Tênis?</label>
                   <select class="form-control" id="comoConheceu" name="comoConheceu">
                     <option value="">Selecione</option>
                     <option value="instagram">Instagram</option>
-                    <option value="indicacao">IndicaÃ§Ã£o</option>
+                    <option value="indicacao">Indicação</option>
                     <option value="google">Google</option>
-                    <option value="loja-fisica">Loja fÃ­sica</option>
+                    <option value="loja-fisica">Loja física</option>
                     <option value="outro">Outro</option>
                   </select>
                 </div>
 
                 <div class="form-group form-group--full">
-                  <label for="mensagem">ObservaÃ§Ãµes / preferÃªncias</label>
+                  <label for="mensagem">Observações / preferências</label>
                   <textarea
                     class="form-control"
                     id="mensagem"
@@ -333,15 +340,15 @@
                 <div class="checkbox-row">
                   <input type="checkbox" id="concorrer" name="concorrer" checked />
                   <label for="concorrer">
-                    Quero concorrer ao <strong>prÃªmio surpresa</strong> e receber
-                    meu cupom exclusivo Mundo TÃªnis.
+                    Quero concorrer ao <strong>prêmio surpresa</strong> e receber
+                    meu cupom exclusivo Mundo Tênis.
                   </label>
                 </div>
 
                 <div class="checkbox-row">
                   <input type="checkbox" id="newsletter" name="newsletter" checked />
                   <label for="newsletter">
-                    Aceito receber novidades, lanÃ§amentos e ofertas por e-mail /
+                    Aceito receber novidades, lançamentos e ofertas por e-mail /
                     WhatsApp.
                   </label>
                 </div>
@@ -350,7 +357,7 @@
                   <input type="checkbox" id="termos" name="termos" required />
                   <label for="termos">
                     Li e concordo com o uso dos meus dados para cadastro e
-                    participaÃ§Ã£o no sorteio. <span class="req">*</span>
+                    participação no sorteio. <span class="req">*</span>
                   </label>
                 </div>
 
@@ -365,53 +372,53 @@
           </div>
 
           <div class="form-success" id="form-success" aria-live="polite">
-            <div class="form-success__icon" aria-hidden="true">ðŸŽ‰</div>
+            <div class="form-success__icon" aria-hidden="true">OK</div>
             <h2>Cadastro confirmado!</h2>
             <p>
-              Obrigado, <strong data-success-name></strong>. VocÃª jÃ¡ estÃ¡ no
-              Mundo TÃªnis.
+              Obrigado, <strong data-success-name></strong>. Você já está no
+              Mundo Tênis.
             </p>
             <div class="coupon-preview">
-              <p class="caption">Seu cupom prÃªmio surpresa</p>
+              <p class="caption">Seu cupom prêmio surpresa</p>
               <p class="coupon-preview__code" data-coupon-code>MT-XXXX</p>
               <p class="field-hint">
-                Guarde este cÃ³digo. Ele pode ser usado na sua prÃ³xima compra
-                (sujeito Ã s regras do sorteio).
+                Guarde este código. Ele pode ser usado na sua próxima compra
+                (sujeito às regras do sorteio).
               </p>
             </div>
             <a class="btn btn--primary" href="catalogo.html" style="margin-top: 1.5rem"
-              >Ir para o catÃ¡logo</a
+              >Ir para o catálogo</a
             >
           </div>
         </section>
 
         <aside class="form-aside">
-          <span class="badge badge--lime">ðŸŽ PrÃªmio surpresa</span>
-          <h3 style="margin-top: 1rem">O que vocÃª concorre</h3>
+          <span class="badge badge--lime">Prêmio surpresa</span>
+          <h3 style="margin-top: 1rem">O que você concorre</h3>
           <p>
-            Ao se cadastrar com o cupom ativado, vocÃª entra no sorteio mensal da
-            Mundo TÃªnis.
+            Ao se cadastrar com o cupom ativado, você entra no sorteio mensal da
+            Mundo Tênis.
           </p>
           <div class="prize-list">
             <div class="prize-item">
-              <span class="prize-item__icon" aria-hidden="true">ðŸ‘Ÿ</span>
+              <span class="prize-item__icon" aria-hidden="true">·</span>
               <div>
-                <strong>TÃªnis surpresa</strong>
-                <span>Modelo nacional ou importado atÃ© R$ 500</span>
+                <strong>Tênis surpresa</strong>
+                <span>Modelo nacional ou importado até R$ 500</span>
               </div>
             </div>
             <div class="prize-item">
-              <span class="prize-item__icon" aria-hidden="true">ðŸ·ï¸</span>
+              <span class="prize-item__icon" aria-hidden="true">·</span>
               <div>
                 <strong>Cupom de desconto</strong>
-                <span>AtÃ© 20% off na primeira compra</span>
+                <span>Até 20% off na primeira compra</span>
               </div>
             </div>
             <div class="prize-item">
-              <span class="prize-item__icon" aria-hidden="true">ðŸšš</span>
+              <span class="prize-item__icon" aria-hidden="true">·</span>
               <div>
-                <strong>Frete grÃ¡tis</strong>
-                <span>Em pedidos selecionados na sua regiÃ£o</span>
+                <strong>Frete grátis</strong>
+                <span>Em pedidos selecionados na sua região</span>
               </div>
             </div>
           </div>
@@ -426,12 +433,12 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-bottom" style="border: 0; padding-top: 0">
-          <span>&copy; 2026 Mundo TÃªnis</span>
-          <span>Cadastro seguro Â· Cupom exclusivo</span>
+          <span>&copy; 2026 Mundo Tênis</span>
+          <span>Cadastro seguro · Cupom exclusivo</span>
         </div>
       </div>
     </footer>
 
-    <script src="../js/script.js" defer></script>
+    <script src="../js/script.js?v=4" defer></script>
   </body>
 </html>

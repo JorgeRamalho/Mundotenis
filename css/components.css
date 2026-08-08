@@ -52,7 +52,10 @@
   height: 42px;
   border-radius: var(--radius-sm);
   object-fit: cover;
+  object-position: center;
   flex-shrink: 0;
+  background: #0e0f12;
+  display: block;
 }
 
 .brand__text {

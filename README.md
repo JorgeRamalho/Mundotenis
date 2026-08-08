@@ -16,35 +16,34 @@ npx serve .
 
 O site usa `js/script.js` (sem ES modules) para evitar falhas de carregamento em pastas com espaços no caminho.
 
-## Estrutura por segmento
+## Documentação profissional
+
+| Documento | Conteúdo |
+|-----------|----------|
+| [docs/AUDITORIA-PLAYWRIGHT.md](docs/AUDITORIA-PLAYWRIGHT.md) | Auditoria completa (SEO, UX, layout, tipografia, performance) |
+| [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Estratégia MPA, bundles, tokens, riscos |
+| [docs/MAPA-PASTAS.md](docs/MAPA-PASTAS.md) | Inventário atual + árvore alvo |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Fases 0–4 de adequação |
+| [docs/brand/IDENTIDADE.md](docs/brand/IDENTIDADE.md) | Paleta, tipografia, voz |
+| [docs/research/BRIEF.md](docs/research/BRIEF.md) | Plano de pesquisas |
+
+## Estrutura (resumo)
 
 ```
 Projeto-Mundotenis/
 ├── index.html                 # Home
-├── pages/
-│   ├── catalogo.html          # Catálogo com filtros
-│   ├── cadastro.html          # Formulário + cupom
-│   └── sobre.html             # Identidade, tipografia e cores
-├── css/
-│   ├── styles.css             # Entry (imports)
-│   ├── variables.css          # Tokens: cores, fontes, degradês
-│   ├── base.css               # Reset e tipografia
-│   ├── components.css         # Layout / hero / grid
-│   ├── components-ui.css      # Botões, badges, alerts
-│   └── forms.css              # Formulário de cadastro
-├── js/
-│   ├── main.js                # Entry
-│   ├── navigation.js          # Header + menu mobile
-│   ├── reveal.js              # Animação on-scroll
-│   ├── catalog.js             # Filtros do catálogo
-│   └── form-cadastro.js       # Validação, máscaras, ViaCEP, cupom
-├── assets/
-│   ├── logo/                  # Logo marca e símbolo
-│   └── images/                # Hero e produtos
-└── react/                     # Segmento React espelhado
-    ├── components/
-    └── styles/tokens.js
+├── pages/                     # Catálogo, cadastro, sobre
+├── css/styles.css             # Bundle CSS publicado
+├── js/script.js               # Bundle JS publicado
+├── assets/                    # Logo, imagens, marcas
+├── docs/                      # Auditoria, arquitetura, brand
+├── tools/                     # Scripts de manutenção (Python)
+└── react/                     # Kit espelho (não é o runtime)
 ```
+
+> **Status (08/08/2026):** Fase 0 concluída — encoding UTF-8 corrigido nas 4 páginas,
+> CSS `?v=8`, logo SVG, Open Graph básico e brands legadas arquivadas.
+> Próximo foco: compressão de mídia (WebP) e JSON-LD.
 
 ## Identidade visual
 
@@ -58,14 +57,17 @@ Projeto-Mundotenis/
 | Primária | Lima elétrica `#C8F542` |
 | Base | Asfalto `#0E0F12` → `#1A1C22` |
 | Apoio | Teal `#2EC4B6` |
-| Degradê CTA | Lima → Teal |
 
 ## Formulário de cadastro
 
-Coleta: nome, e-mail, telefone, CPF, nascimento, gênero, numeração, estilo, endereço completo (com busca ViaCEP), origem do contato, observações, opt-in de sorteio/newsletter e aceite de termos.
+Coleta: nome, e-mail, telefone, CPF, nascimento, gênero, numeração, estilo, endereço (ViaCEP), origem do contato, observações, opt-in e termos.
 
-Ao enviar com sucesso, gera cupom no formato `MT-AAxxxx` e salva o cadastro em `localStorage` (`mundoTenisCadastro`).
+Ao enviar com sucesso, gera cupom `MT-AAxxxx` e salva em `localStorage` (`mundoTenisCadastro`).
 
 ## Segmento React
 
-A pasta `react/` contém componentes reutilizáveis (`Hero`, `BrandMark`, `ProductCard`, `CadastroForm`) e tokens de marca. É um kit para integrar em um app Vite/Next — não substitui as páginas HTML estáticas.
+A pasta `react/` contém componentes reutilizáveis e tokens. É um kit para integrar em Vite/Next — **não** substitui as páginas HTML estáticas. Destino futuro sugerido: `labs/react/` (ver roadmap).
+
+## Tools
+
+Scripts em `tools/` (extração/atualização de logos). Não fazem parte do runtime do site.
